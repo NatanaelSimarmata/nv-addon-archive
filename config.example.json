@@ -1,8 +1,12 @@
 {
   "port": 8788,
-  "host": "0.0.0.0",
+  "host": "127.0.0.1",
   "public_base": "",
   "token": "",
+  "allow_query_token": true,
+  "trust_forwarded_host": false,
+  "ticket_minutes": 15,
+  "cache_max": 300,
   "ia_collection": [
     "netlabels",
     "etree",

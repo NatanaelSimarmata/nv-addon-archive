@@ -1,7 +1,7 @@
 {
   "id": "nv.novarion.addon.archive",
   "name": "Internet Archive",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "NovarioN",
   "description": "Katalog legal tanpa akun: netlabels, etree, audio_music. Header penyokong diverifikasi Range.",
   "resources": [

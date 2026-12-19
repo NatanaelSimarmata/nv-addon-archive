@@ -44,3 +44,27 @@ dan `audio_music`. Tanpa akun, tanpa kredensial.
 - Lisensi tiap item berbeda. Medan `license` ditampilkan bila tersedia; item tanpa lisensi eksplisit
   harus kamu periksa sendiri. Koleksi `audio_music` bisa memuat rekaman berhak cipta.
 - Katalog gratis tidak menyediakan master asli, jadi jangan harap tier Impossible dari addon ini.
+
+## Keamanan (v1.1.0)
+
+- **Bind default `127.0.0.1`.** Addon hanya menerima koneksi dari komputer yang
+  menjalankannya. Untuk memakai dari HP di jaringan rumah, ubah jadi
+  `"host": "0.0.0.0"` di `config.json` (sadar risiko: perangkat lain di jaringan
+  yang sama juga bisa memakai addon, aktifkan `token` bila jaringan tidak
+  dipercaya).
+- **Rute sensitif menuntut `token`** bila `token` diisi: `/search`, `/stream/{id}`,
+  `/file/`, `/dav/`, `/raw/`, `/debug/`, `/stats`, `/rescan`, `/reindex`,
+  `/health`, `/selftest`. Token dibandingkan dengan `hmac.compare_digest`.
+  Cara utama: header `X-Addon-Token` atau `Authorization: Bearer <token>`.
+  Parameter `?token=` tetap diterima demi kompatibilitas NovarioN (protokol
+  addon hanya bisa menambah parameter query); matikan dengan
+  `"allow_query_token": false`.
+- **URL berkas tidak memuat token tetap.** `streamURL` yang dikirim ke NovarioN
+  memakai tiket sementara (`?k=<exp>.<hmac>`, masa berlaku `ticket_minutes`),
+  jadi token aktif tidak pernah muncul di URL yang tercatat di log/perantara.
+- **Host header tidak dipercaya mentah.** `public_base` kosong + `Host` tidak
+  berbentuk host/port yang sah -> addon memakai `127.0.0.1:<port>`.
+  `X-Forwarded-Host` hanya dipakai bila `"trust_forwarded_host": true`.
+- **Pesan galat tidak bocor.** HTTP 500 mengirim pesan generik; rincian hanya ke log.
+- **`Content-Disposition` di-escape** (tanpa CR/LF/kutip liar).
+- **Cache dibatasi**: `cache_max` entri + TTL (`cache_ttl_minutes`), entri terlama dibuang.
