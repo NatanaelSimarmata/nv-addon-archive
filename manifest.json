@@ -1,0 +1,76 @@
+{
+  "id": "nv.novarion.addon.archive",
+  "name": "Internet Archive",
+  "version": "1.0.0",
+  "author": "NovarioN",
+  "description": "Katalog legal tanpa akun: netlabels, etree, audio_music. Header penyokong diverifikasi Range.",
+  "resources": [
+    "search",
+    "stream"
+  ],
+  "allowDownloads": 1,
+  "qualityValues": [
+    "master",
+    "hires",
+    "lossless",
+    "high",
+    "low"
+  ],
+  "qualityLabels": [
+    "Master (DSD / 32-bit / >=352 kHz)",
+    "Hi-Res (24-bit)",
+    "Lossless CD (16-bit/44.1 kHz)",
+    "Lossy tinggi (192-320 kbps)",
+    "Lossy rendah (96-128 kbps)"
+  ],
+  "settings": [
+    {
+      "key": "quality",
+      "default": "master",
+      "options": [
+        {
+          "value": "master",
+          "label": "Master (DSD / 32-bit / >=352 kHz)"
+        },
+        {
+          "value": "hires",
+          "label": "Hi-Res (24-bit)"
+        },
+        {
+          "value": "lossless",
+          "label": "Lossless CD (16-bit/44.1 kHz)"
+        },
+        {
+          "value": "high",
+          "label": "Lossy tinggi (192-320 kbps)"
+        },
+        {
+          "value": "low",
+          "label": "Lossy rendah (96-128 kbps)"
+        }
+      ]
+    },
+    {
+      "key": "collection",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Semua koleksi audio"
+        },
+        {
+          "value": "netlabels",
+          "label": "Netlabels"
+        },
+        {
+          "value": "etree",
+          "label": "Live music (etree)"
+        },
+        {
+          "value": "audio_music",
+          "label": "audio_music"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "port": 8788,
+  "host": "0.0.0.0",
+  "public_base": "",
+  "token": "",
+  "ia_collection": [
+    "netlabels",
+    "etree",
+    "audio_music"
+  ],
+  "ia_rows": 25,
+  "ia_docs": 12,
+  "ia_meta_max": 8,
+  "ia_workers": 8,
+  "ia_verify": 2,
+  "ia_verify_timeout": 5.0,
+  "ia_cache_minutes": 10,
+  "lossless_first": true
+}
